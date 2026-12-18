@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripNest</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #123b32;
+        }
+
+        nav {
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: white;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            font-weight: bold;
+            color: #064333;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #123b32;
+            font-weight: bold;
+        }
+
+        .sign-in {
+            padding: 10px 22px;
+            border: 1px solid #123b32;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .hero {
+            height: 325px;
+            background:
+            linear-gradient(to right, rgba(0,40,33,.85), transparent),
+            url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600") center/cover;
+            display: flex;
+            align-items: center;
+            padding: 40px 5%;
+            color: white;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 58px;
+            line-height: 1.05;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        .yellow-line {
+            width: 50px;
+            height: 5px;
+            background: #e9aa20;
+            margin-top: 16px;
+            border-radius: 5px;
+        }
+
+        .search-box {
+            width: 90%;
+            margin: -35px auto 35px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-item {
+            flex: 1;
+            padding: 5px 12px;
+            border-right: 1px solid #ddd;
+        }
+
+        .search-item label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .search-item select,
+        .search-item input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: white;
+            font-size: 15px;
+            font-weight: bold;
+            color: #123b32;
+        }
+
+        .plan-btn {
+            background: #064b3d;
+            color: white;
+            border: none;
+            padding: 16px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .explore {
+            padding: 0 4% 50px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .heading h2 {
+            font-family: Georgia, serif;
+            font-size: 34px;
+            color: #064333;
+        }
+
+        .heading a {
+            text-decoration: none;
+            color: #164438;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px #0002;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 13px 17px;
+        }
+
+        .card-info h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .card-info p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        @media(max-width: 768px) {
+            nav ul {
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .search-box {
+                flex-wrap: wrap;
+            }
+
+            .search-item {
+                flex: 40%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">◉ TripNest</div>
+
+        <ul>
+            <li><a href="#explore">Explore</a></li>
+            <li><a href="#plan">Plan a trip</a></li>
+            <li><a href="#plan">My trips</a></li>
+            <li><a href="#explore">Hotels</a></li>
+        </ul>
+
+        <button class="sign-in">Sign in</button>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>The journey<br>starts here.</h1>
+            <p>Plan routes, budget your trip and<br>
+            discover your next destination.</p>
+            <div class="yellow-line"></div>
+        </div>
+    </section>
+
+    <section class="search-box" id="plan">
+
+        <div class="search-item">
+            <label>📍 From</label>
+            <select id="from">
+                <option>Dhaka</option>
+                <option>Chattogram</option>
+                <option>Sylhet</option>
+            </select>
+        </div>
+
+        <div class="search-item">
+            <label>📍 To</label>
+            <select id="to">
+                <option>Sajek Valley</option>
+                <option>Cox's Bazar</option>
+                <option>Sylhet</option>
+            </select>
+        </div>
+
+        <div class="search-item">
+            <label>📅 Travel date</label>
+            <input type="date" id="date">
+        </div>
+
+        <div class="search-item">
+            <label>👥 Travelers</label>
+            <select id="travelers">
+                <option>2 travelers</option>
+                <option>1 traveler</option>
+                <option>3 travelers</option>
+                <option>4 travelers</option>
+                <option>5 travelers</option>
+            </select>
+        </div>
+
+        <button class="plan-btn" onclick="planTrip()">
+            Plan my trip →
+        </button>
+
+    </section>
+
+    <section class="explore" id="explore">
+
+        <div class="heading">
+            <div>
+                <h2>Explore Bangladesh</h2>
+                <div class="yellow-line"></div>
+            </div>
+            <a href="#explore">View all destinations →</a>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800"
+                alt="Cox's Bazar">
+                <div class="card-info">
+                    <h3>Cox’s Bazar</h3>
+                    <p>📍 Cox’s Bazar, Chattogram</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800"
+                alt="Sajek Valley">
+                <div class="card-info">
+                    <h3>Sajek Valley</h3>
+                    <p>📍 Baghaichhari, Rangamati</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800"
+                alt="Sylhet">
+                <div class="card-info">
+                    <h3>Sylhet</h3>
+                    <p>📍 Sylhet, Bangladesh</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function planTrip() {
+            let from = document.getElementById("from").value;
+            let to = document.getElementById("to").value;
+            let date = document.getElementById("date").value;
+            let travelers = document.getElementById("travelers").value;
+
+            if (date === "") {
+                alert("Please select your travel date.");
+                return;
+            }
+
+            alert(
+                "Your Trip Plan\n" +
+                "From: " + from + "\n" +
+                "To: " + to + "\n" +
+                "Date: " + date + "\n" +
+                "Travelers: " + travelers
+            );
+        }
+    </script>
+
+</body>
+</html>
